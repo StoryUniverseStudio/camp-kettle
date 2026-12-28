@@ -1,13 +1,23 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "camp-kettle",
   "title": "Camp kettle",
   "description": "An adjustable sheet metal kettle for Blender, light enough to carry and made to hang over a fire.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/camp-kettle",
+  "tags": [
+    "1800s",
+    "camping",
+    "container",
+    "cooking",
+    "kettle",
+    "metalwork",
+    "tin"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   },
