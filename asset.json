@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "schema": 1,
+  "name": "camp-kettle",
+  "title": "Camp kettle",
+  "description": "An adjustable sheet metal kettle for Blender, light enough to carry and made to hang over a fire.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/camp-kettle",
+  "blender": {
+    "tested": "5.3"
+  },
+  "release_files": {
+    "Camp kettle - Hero.blend": {
+      "size": 58571000,
+      "sha256": "96c4f8194e5d75e7bb0e621cfa6120e3720867d18264cc2efb7438a7ed62e5dc"
+    }
+  }
+}
