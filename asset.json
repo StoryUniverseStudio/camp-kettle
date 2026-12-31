@@ -1,30 +1,148 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "camp-kettle",
   "title": "Camp kettle",
   "description": "An adjustable sheet metal kettle for Blender, light enough to carry and made to hang over a fire.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/camp-kettle",
-  "tags": [
-    "1800s",
-    "camping",
-    "container",
-    "cooking",
-    "kettle",
-    "metalwork",
-    "tin"
-  ],
+  "tags": ["1800s", "camping", "container", "cooking", "kettle", "metalwork", "tin"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Camp kettle - Hero.blend": {
-      "size": 58571000,
-      "sha256": "96c4f8194e5d75e7bb0e621cfa6120e3720867d18264cc2efb7438a7ed62e5dc"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "camp-kettle-180", "name": "Camp kettle 180", "offer": {"kind": "node_group", "name": "Camp kettle"}, "settings": {"Seed": 1}},
+    {
+      "id": "camp-kettle-180-resting",
+      "name": "Camp kettle 180 resting",
+      "offer": {"kind": "node_group", "name": "Camp kettle"},
+      "settings": {"Seed": 1, "Handle angle": 1.62}
+    },
+    {
+      "id": "camp-kettle-240",
+      "name": "Camp kettle 240",
+      "offer": {"kind": "node_group", "name": "Camp kettle"},
+      "settings": {"Seed": 3, "Width": 0.24, "Height": 0.25, "Handle height": 0.14, "Wire": 0.005, "Rim": 0.005}
+    },
+    {
+      "id": "small-kettle-120",
+      "name": "Small kettle 120",
+      "offer": {"kind": "node_group", "name": "Camp kettle"},
+      "settings": {"Seed": 4, "Width": 0.12, "Height": 0.13, "Handle height": 0.075, "Wire": 0.0035, "Rim": 0.0035}
+    },
+    {
+      "id": "new-kettle-180",
+      "name": "New kettle 180",
+      "offer": {"kind": "node_group", "name": "Camp kettle"},
+      "settings": {"Seed": 5, "Dents": 0.12, "Soot": 0.0, "Wear": 0.1, "Dirt": 0.1}
     }
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Camp kettle"}, "setting": "Handle angle", "kind": "turn"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Camp kettle",
+        "kind": "node_group",
+        "file": "Camp kettle.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.18,
+            "min": 0.04,
+            "max": 1.0,
+            "description": "Across the top, outside"
+          },
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.2,
+            "min": 0.04,
+            "max": 1.0,
+            "description": "To the rim, without the handle"
+          },
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.06,
+            "min": 0.0,
+            "max": 0.5,
+            "description": "How much narrower the bottom is"
+          },
+          {"name": "Sheet thickness", "type": "number", "unit": "m", "default": 0.0009, "min": 0.0003, "max": 0.01},
+          {
+            "name": "Rim",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0042,
+            "min": 0.001,
+            "max": 0.03,
+            "description": "The edge, rolled over a wire"
+          },
+          {
+            "name": "Handle angle",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -1.75,
+            "max": 1.75,
+            "description": "0 is upright, for hanging. About 95 degrees rests on the rim"
+          },
+          {
+            "name": "Handle height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.11,
+            "min": 0.02,
+            "max": 1.0,
+            "description": "Above the ears"
+          },
+          {
+            "name": "Wire",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0042,
+            "min": 0.001,
+            "max": 0.03,
+            "description": "Thickness of the handle"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different kettle for each number"},
+          {"name": "Dents", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {
+            "name": "Soot",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Smoke black, from the bottom up"
+          },
+          {
+            "name": "Wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Tin rubbed away on edges and dents"
+          },
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.4, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Metal", "Handle metal"],
+        "attributes": ["UVMap", "cavity", "grime", "soot", "wear"]
+      },
+      {"name": "Camp kettle", "kind": "object", "file": "Camp kettle.blend"}
+    ]
   }
 }
